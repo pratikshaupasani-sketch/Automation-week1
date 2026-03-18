@@ -19,4 +19,3 @@ public class FirstTest {
         driver.findElement(By.id("register-button")).click();
 }
 }
-//components,adv,protocols before after,architecture,..wht is maven
