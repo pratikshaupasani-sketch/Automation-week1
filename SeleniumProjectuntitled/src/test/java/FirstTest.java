@@ -4,9 +4,15 @@ import org.openqa.selenium.chrome.ChromeDriver;
 
 
 public class FirstTest {
-    static void main() {
 
-      ChromeDriver driver= new ChromeDriver();
+    WebDriver driver;
+
+    public FirstTest(WebDriver driver){
+        this.driver= driver;
+    }
+    static void main() {
+        WebDriver driver= new ChromeDriver();
+        FirstTest test= new FirstTest(driver);
         driver.manage().window().maximize();
         driver.get("https://demowebshop.tricentis.com/");
         driver.findElement(By.className("ico-register")).click();
@@ -17,5 +23,9 @@ public class FirstTest {
         driver.findElement(By.id("Password")).sendKeys("pooja12");
         driver.findElement(By.id("ConfirmPassword")).sendKeys("pooja12");
         driver.findElement(By.id("register-button")).click();
-}
+        test.close();
+    }
+    public void close() {
+        driver.close();
+    }
 }
